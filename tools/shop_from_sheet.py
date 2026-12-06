@@ -4,7 +4,7 @@
     python3 tools/shop_from_sheet.py rows.json
 
 rows.json is the sheet's values as a list of rows (header first). An item goes on the
-site only when "Show on Website" is checked. Nothing else
+site only when "Show on Website" is checked and "Bought (hide from site)" is not. Nothing else
 from the sheet is copied.
 """
 import json
@@ -48,7 +48,7 @@ def main(src):
     items = []
     for r in rows[1:]:
         name = str(get(r, "Item Name")).strip()
-        if not name or not truthy(get(r, "Show on Website")):
+        if not name or not truthy(get(r, "Show on Website")) or truthy(get(r, "Bought (hide from site)")):
             continue
         qty = str(get(r, "Quantity")).strip()
         alt = r[6] if len(r) > 6 else ""  # unlabeled column G holds an alternate product link
