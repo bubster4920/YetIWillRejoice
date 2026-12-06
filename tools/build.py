@@ -41,6 +41,7 @@ SOCIAL = [
 ]
 START_HERE = ["ome3eGuhMhY", "aYvLZUP68V0", "IG2kkExMWT8", "afMlbS0lxIU"]
 HOST = "Brandon Anderson"
+SHIP_TO = ["Yet I Will Rejoice", "c/o Dare Ministries", "5680 Stetson Hills Blvd", "Colorado Springs, CO 80917"]
 
 GA_ID = "G-BK0FDPSMBH"
 ANALYTICS = f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
@@ -796,6 +797,77 @@ def about_page():
                 body, nav="about")
 
 
+def shop_items():
+    """Items the team chose to show (data/shop.json, made by tools/shop_from_sheet.py)."""
+    p = ROOT / "data" / "shop.json"
+    return json.loads(p.read_text()).get("items", []) if p.exists() else []
+
+
+def shop_card(items, root):
+    if items:
+        return f"""<article class="give-card" aria-labelledby="shop-title">
+        <h3 id="shop-title">Give by shopping</h3>
+        <p>Buy an item from our list and have it shipped straight to us. Every item helps us make the show.</p>
+        <a class="btn btn-accent" href="{link(root, 'shop/')}">See the shopping list<span aria-hidden="true">→</span></a>
+      </article>"""
+    return """<article class="give-card is-soon" aria-labelledby="shop-title">
+        <span class="soon-tag">Coming soon</span>
+        <h3 id="shop-title">Give by shopping</h3>
+        <p>Soon you will be able to support the show by buying products from a list we choose. We’re still putting it together.</p>
+        <span class="btn btn-ghost-dark is-disabled" role="link" aria-disabled="true">Shop to give</span>
+      </article>"""
+
+
+def shop_page(items):
+    root = "../"
+    addr = "<br>".join(esc(l) for l in SHIP_TO)
+    groups = {}
+    for it in items:
+        groups.setdefault(it["group"], []).append(it)
+
+    def card_html(it):
+        meta = []
+        if it["qty"]:
+            meta.append(f"Need {it['qty']}")
+        if it["price"]:
+            meta.append(f"About {esc(it['price'])}{' each' if it['qty'] and it['qty'] > 1 else ''}")
+        meta_html = f'<p class="shop-meta">{" · ".join(meta)}</p>' if meta else ""
+        if it["url"]:
+            alt = (f'<a class="shop-alt" href="{esc(it["alt_url"])}" target="_blank" rel="noopener sponsored">Another option</a>'
+                   if it["alt_url"] else "")
+            act = (f'<a class="btn btn-accent btn-small" href="{esc(it["url"])}" target="_blank" rel="noopener sponsored">Buy this'
+                   f'<span class="visually-hidden"> ({esc(it["name"])}, opens in a new tab)</span></a>{alt}')
+        else:
+            act = f'<a class="btn btn-ghost-dark btn-small" href="{link(root, "give/")}">Give toward this</a>'
+        return f'<li class="shop-item"><h3>{esc(it["name"])}</h3>{meta_html}<div class="shop-actions">{act}</div></li>'
+
+    sections = "".join(
+        f'<section class="shop-group" aria-labelledby="g{i}"><h2 id="g{i}">{esc(g)}</h2><ul class="shop-grid">'
+        + "".join(card_html(it) for it in its) + "</ul></section>"
+        for i, (g, its) in enumerate(groups.items()))
+    body = f"""
+<section class="page-head give-hero">
+  <div class="wrap">
+    <h1>Give by <span class="soft">shopping.</span></h1>
+    <p class="lede">Pick something from this list, buy it from the store, and ship it to the address below. It goes straight into making more episodes.</p>
+  </div>
+</section>
+<section class="section shop-how">
+  <div class="wrap">
+    <div class="shop-ship">
+      <h2>Ship it to</h2>
+      <address>{addr}</address>
+      <p class="small">Please put your name inside the box or on the packing slip, and email <a href="mailto:info@dareministries.com">info@dareministries.com</a> to tell us what you sent so we can thank you. Prices are estimates and may change at the store. We are not affiliated with these stores.</p>
+    </div>
+    {sections}
+    <p class="small">Prefer to give money instead? <a href="{link(root, 'give/')}">Give online or by check</a>.</p>
+  </div>
+</section>
+"""
+    return page(root, "shop/", "Give by shopping", "Support Yet I Will Rejoice by buying an item from our list and shipping it to us in Colorado Springs.",
+                body, nav="give")
+
+
 def give_page():
     root = "../"
     body = f"""
@@ -816,12 +888,7 @@ def give_page():
         <p>Make a one-time or recurring gift to Yet I Will Rejoice online. It takes about a minute.</p>
         <a class="btn btn-accent" href="{GIVE}" target="_blank" rel="noopener">Give to the podcast<span aria-hidden="true">→</span><span class="visually-hidden"> (opens in a new tab)</span></a>
       </article>
-      <article class="give-card is-soon" aria-labelledby="shop-title">
-        <span class="soon-tag">Coming soon</span>
-        <h3 id="shop-title">Give by shopping</h3>
-        <p>Soon you will be able to support the show by buying products from a list we choose. We’re still putting it together.</p>
-        <span class="btn btn-ghost-dark is-disabled" role="link" aria-disabled="true">Shop to give</span>
-      </article>
+      {shop_card(shop_items(), root)}
     </div>
   </div>
 </section>
@@ -855,7 +922,7 @@ def give_page():
   </div>
 </section>
 """
-    return page(root, "give/", "Give", "Support Yet I Will Rejoice with a gift. Give online through Dare Ministries, by check, or soon by shopping a curated product list.",
+    return page(root, "give/", "Give", "Support Yet I Will Rejoice with a gift. Give online through Dare Ministries, by check, or by shopping a list of items we need.",
                 body, nav="give")
 
 
@@ -1055,11 +1122,14 @@ def main():
     write("about/index.html", about_page())
     write("ask/index.html", ask_page())
     write("give/index.html", give_page())
+    shop = shop_items()
+    if shop:
+        write("shop/index.html", shop_page(shop))
     write("ask-away/index.html", ask_away_page(eps))
     write("links/index.html", links_page(eps))
     write("privacy/index.html", privacy_page())
     write("404.html", not_found())
-    urls = ["", "start/", "episodes/", "about/", "ask/", "ask-away/", "give/", "privacy/"] + [f"episodes/{e['slug']}/" for e in eps]
+    urls = ["", "start/", "episodes/", "about/", "ask/", "ask-away/", "give/", "privacy/"] + (["shop/"] if shop else []) + [f"episodes/{e['slug']}/" for e in eps]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{SITE_URL}/{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
