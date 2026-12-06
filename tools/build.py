@@ -325,7 +325,7 @@ def page(root, path, title, description, body, nav="", og_image=None, jsonld=Non
       {nl('about', 'About', link(root, 'about/'))}
       {nl('askaway', 'Live Q&amp;A', link(root, 'ask-away/'))}
       {nl('ask', 'Ask a question', link(root, 'ask/'))}
-      <a class="btn btn-small btn-accent" href="{GIVE}" target="_blank" rel="noopener">Give<span class="visually-hidden"> to Yet I Will Rejoice (opens in a new tab)</span></a>
+      <a class="btn btn-small btn-accent" href="{link(root, 'give/')}">Give</a>
       <a class="btn btn-small btn-light" href="#subscribe">Subscribe</a>
     </nav>
   </div>
@@ -347,7 +347,7 @@ def page(root, path, title, description, body, nav="", og_image=None, jsonld=Non
         <li><a href="{link(root, 'episodes/')}">All episodes</a></li>
         <li><a href="{link(root, 'about/')}">About the show</a></li>
         <li><a href="{link(root, 'ask/')}">Ask a question</a></li>
-        <li><a href="{GIVE}" target="_blank" rel="noopener">Give to Yet I Will Rejoice</a></li>
+        <li><a href="{link(root, 'give/')}">Give to Yet I Will Rejoice</a></li>
         <li><a href="{link(root, 'links/')}">All our links</a></li>
       </ul>
     </div>
@@ -796,6 +796,69 @@ def about_page():
                 body, nav="about")
 
 
+def give_page():
+    root = "../"
+    body = f"""
+<section class="page-head give-hero">
+  <div class="wrap">
+    <h1>Help keep the answers <span class="soft">coming.</span></h1>
+    <p class="lede">Yet I Will Rejoice is free, and we want it to stay that way. Every gift helps us make more episodes, answer more questions from Scripture and point more people to Jesus.</p>
+    <div class="btn-row"><a class="btn btn-accent" href="{GIVE}" target="_blank" rel="noopener">Give now<span aria-hidden="true">→</span><span class="visually-hidden"> (opens in a new tab)</span></a></div>
+    <p class="give-note">Gifts are processed securely by Dare Ministries through Breeze.</p>
+  </div>
+</section>
+<section class="section give-ways" aria-labelledby="ways-title">
+  <div class="wrap">
+    <h2 id="ways-title">Choose how you’d like to give.</h2>
+    <div class="give-grid">
+      <article class="give-card">
+        <h3>Give financially</h3>
+        <p>Make a one-time or recurring gift to Yet I Will Rejoice online. It takes about a minute.</p>
+        <a class="btn btn-accent" href="{GIVE}" target="_blank" rel="noopener">Give to the podcast<span aria-hidden="true">→</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+      </article>
+      <article class="give-card is-soon" aria-labelledby="shop-title">
+        <span class="soon-tag">Coming soon</span>
+        <h3 id="shop-title">Give by shopping</h3>
+        <p>Soon you will be able to support the show by buying products from a list we choose. We’re still putting it together.</p>
+        <span class="btn btn-ghost-dark is-disabled" role="link" aria-disabled="true">Shop to give</span>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="section give-more" aria-labelledby="more-title">
+  <div class="wrap mid">
+    <h2 id="more-title">Other ways to give</h2>
+    <div class="give-facts">
+      <div>
+        <h3>By check</h3>
+        <p>Make checks payable to <b>Dare Ministries</b> and mail them to:</p>
+        <address>Dare Ministries<br>5680 Stetson Hills Blvd<br>Colorado Springs, CO 80917</address>
+        <p class="small">Add “Yet I Will Rejoice” in the memo line so your gift goes to the podcast.</p>
+      </div>
+      <div>
+        <h3>Tax receipts</h3>
+        <p><em>Yet I Will Rejoice</em> is a ministry of Dare Ministries, a 501(c)(3) nonprofit religious organization. All gifts are tax-deductible as allowed under IRS regulations. Receipts are sent the month after your gift is received.</p>
+      </div>
+      <div>
+        <h3>Questions about giving?</h3>
+        <p>Email <a href="mailto:info@dareministries.com">info@dareministries.com</a> and the Dare Ministries team will help.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section give-verse">
+  <div class="wrap narrow center">
+    <blockquote>
+      <p>Each one must give as he has decided in his heart, not reluctantly or under compulsion, for God loves a cheerful giver.</p>
+      <cite>2 Corinthians 9:7</cite>
+    </blockquote>
+  </div>
+</section>
+"""
+    return page(root, "give/", "Give", "Support Yet I Will Rejoice with a gift. Give online through Dare Ministries, by check, or soon by shopping a curated product list.",
+                body, nav="give")
+
+
 def ask_page():
     root = "../"
     body = f"""
@@ -991,11 +1054,12 @@ def main():
     write("start/index.html", start_page(eps, series))
     write("about/index.html", about_page())
     write("ask/index.html", ask_page())
+    write("give/index.html", give_page())
     write("ask-away/index.html", ask_away_page(eps))
     write("links/index.html", links_page(eps))
     write("privacy/index.html", privacy_page())
     write("404.html", not_found())
-    urls = ["", "start/", "episodes/", "about/", "ask/", "ask-away/", "privacy/"] + [f"episodes/{e['slug']}/" for e in eps]
+    urls = ["", "start/", "episodes/", "about/", "ask/", "ask-away/", "give/", "privacy/"] + [f"episodes/{e['slug']}/" for e in eps]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{SITE_URL}/{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
