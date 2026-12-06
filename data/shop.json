@@ -14,7 +14,7 @@
       "qty": 1,
       "price": "$1,595.00",
       "url": "https://www.bhphotovideo.com/c/product/1107512-REG/rokinon_cine_ds_lens_for.html",
-      "alt_url": "https://www.bhphotovideo.com/c/product/1182677-REG/panasonic_h_h025k_25mm_f_1_7_lens_for.html"
+      "alt_url": "https://www.bhphotovideo.com/c/used/1471071/meike_mk16t2_2m43_16mm_t2_2_micro_4_3_s.html"
     },
     {
       "name": "Mics",
@@ -22,14 +22,6 @@
       "qty": 2,
       "price": "$200.00",
       "url": "https://www.sweetwater.com/store/detail/MV7XDESK1--shure-mv7x-dynamic-broadcast-microphone-with-desktop-stand",
-      "alt_url": ""
-    },
-    {
-      "name": "XLR microphone cables (15 ft)",
-      "group": "Studio equipment",
-      "qty": 2,
-      "price": "$98.95",
-      "url": "https://www.sweetwater.com/store/detail/GoldStu15",
       "alt_url": ""
     },
     {
@@ -57,6 +49,22 @@
       "alt_url": ""
     },
     {
+      "name": "BOOX Note Air5 C (writing tablet)",
+      "group": "Behind the scenes",
+      "qty": 1,
+      "price": "$529.99",
+      "url": "https://www.bhphotovideo.com/c/product/1927232-REG/boox_opc1397r_10_3_note_air5_c.html",
+      "alt_url": ""
+    },
+    {
+      "name": "XLR microphone cables (15 ft)",
+      "group": "Studio equipment",
+      "qty": 2,
+      "price": "$98.95",
+      "url": "https://www.sweetwater.com/store/detail/GoldStu15",
+      "alt_url": ""
+    },
+    {
       "name": "TP-Link 8-Port 2.5G Switch (TL-SG108S-M2)",
       "group": "Studio equipment",
       "qty": 2,
@@ -65,19 +73,35 @@
       "alt_url": ""
     },
     {
+      "name": "On-Stage MS7701B boom mic stands (2-pack)",
+      "group": "Studio equipment",
+      "qty": 1,
+      "price": "$59.90",
+      "url": "https://www.bhphotovideo.com/c/product/1868014-REG/on_stage_ms7701b_euro_boom_mic_stand.html",
+      "alt_url": ""
+    },
+    {
       "name": "Blackmagic ATEM Mini Extreme",
       "group": "Studio equipment",
       "qty": 1,
       "price": "$1,249.00",
-      "url": "https://www.bhphotovideo.com/c/product/1625666-REG/blackmagic_design_atem_mini_extreme_switcher.html",
-      "alt_url": "https://www.bhphotovideo.com/c/product/1890616-REG/blackmagic_design_atem_mini_extreme_iso.html"
+      "url": "https://www.bhphotovideo.com/c/product/1890616-REG/blackmagic_design_atem_mini_extreme_iso.html",
+      "alt_url": "https://www.bhphotovideo.com/c/product/1625666-REG/blackmagic_design_atem_mini_extreme_switcher.html"
     },
     {
-      "name": "BOOX Note Air5 C (writing tablet)",
-      "group": "Behind the scenes",
-      "qty": 1,
-      "price": "$529.99",
-      "url": "https://www.bhphotovideo.com/c/product/1927232-REG/boox_opc1397r_10_3_note_air5_c.html",
+      "name": "amaran Halo 200x light",
+      "group": "Studio equipment",
+      "qty": 2,
+      "price": "$211.00",
+      "url": "https://www.bhphotovideo.com/c/product/1954193-REG/amaran_mp0000043k_halo_200x_bi_color_led.html",
+      "alt_url": ""
+    },
+    {
+      "name": "amaran Light Dome 60 softbox",
+      "group": "Studio equipment",
+      "qty": 2,
+      "price": "$67.00",
+      "url": "https://www.bhphotovideo.com/c/product/1875471-REG/amaran_ma0006014l_light_dome_60_2.html",
       "alt_url": ""
     }
   ]
