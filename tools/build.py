@@ -857,7 +857,7 @@ def shop_page(items):
     <div class="shop-ship">
       <h2>Ship it to</h2>
       <address>{addr}</address>
-      <p class="small">Please put your name inside the box or on the packing slip, and email <a href="mailto:info@dareministries.com">info@dareministries.com</a> to tell us what you sent so we can thank you. Prices are estimates and may change at the store. We are not affiliated with these stores.</p>
+      <p class="small">Please put your name inside the box or on the packing slip, and email <a href="mailto:info@yetiwillrejoice.org">info@yetiwillrejoice.org</a> to tell us what you sent so we can thank you. Prices are estimates and may change at the store. We are not affiliated with these stores.</p>
     </div>
     {sections}
     <p class="small">Prefer to give money instead? <a href="{link(root, 'give/')}">Give online or by check</a>.</p>
