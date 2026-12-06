@@ -378,6 +378,20 @@ p:last-child { margin-bottom: 0; }
 .hosts-grid p:last-child { color: #3e3a33; margin: 0; }
 @media (max-width: 760px) { .hosts-grid { grid-template-columns: 1fr; max-width: 420px; } }
 
+/* ------------------------------------------------ shop page */
+.shop-ship { background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 48px; max-width: 640px; }
+.shop-ship h2 { margin-bottom: 12px; }
+.shop-ship address { font-style: normal; font-size: 1.15rem; line-height: 1.6; }
+.shop-group { margin-bottom: 48px; }
+.shop-group h2 { margin-bottom: 20px; }
+.shop-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.shop-item { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.shop-item h3 { margin: 0; }
+.shop-meta { color: var(--muted); margin: 0; flex: 1; }
+.shop-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+.shop-alt { font-size: .95rem; }
+@media (max-width: 900px) { .shop-grid { grid-template-columns: 1fr; } .shop-ship { padding: 22px 20px; } }
+
 /* ------------------------------------------------ give page */
 .give-hero h1 .soft { color: var(--accent); }
 .give-hero .lede { max-width: 52ch; }
