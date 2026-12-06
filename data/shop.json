@@ -1,6 +1,30 @@
 {
   "items": [
     {
+      "name": "Blackmagic Camera",
+      "group": "Studio equipment",
+      "qty": 3,
+      "price": "$1,295.00",
+      "url": "https://www.bhphotovideo.com/c/product/1401512-REG/blackmagic_design_pocket_cinema_camera_4k.html/",
+      "alt_url": ""
+    },
+    {
+      "name": "Camera Lenses",
+      "group": "Studio equipment",
+      "qty": 1,
+      "price": "$1,595.00",
+      "url": "https://www.bhphotovideo.com/c/product/1107512-REG/rokinon_cine_ds_lens_for.html",
+      "alt_url": "https://www.bhphotovideo.com/c/product/1182677-REG/panasonic_h_h025k_25mm_f_1_7_lens_for.html"
+    },
+    {
+      "name": "Mics",
+      "group": "Studio equipment",
+      "qty": 2,
+      "price": "$200.00",
+      "url": "https://www.sweetwater.com/store/detail/MV7XDESK1--shure-mv7x-dynamic-broadcast-microphone-with-desktop-stand",
+      "alt_url": "https://www.bhphotovideo.com/c/product/1590184-REG/electro_voice_f_01u_388_793_re20_broadcast_announcer_microphone.html"
+    },
+    {
       "name": "BOOX Note Air5 C (writing tablet)",
       "group": "Behind the scenes",
       "qty": 1,
