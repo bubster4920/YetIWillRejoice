@@ -644,6 +644,62 @@ def start_page(eps, series):
                 body, nav="start", jsonld=ld)
 
 
+# The "Why Am I a Protestant?" series: (YouTube id, label, short heading, blurb)
+PROTESTANT_SERIES = [
+    ("RthKM2YjPUs", "Start here", "Why Am I a Protestant?",
+     "Catholic, Orthodox or Protestant: what separates them, and why does it matter? Brandon starts with Martin Luther and the Reformation and walks through the five solas."),
+    ("bhnKfLrqx0A", "Denominations, Part 1", "Lutherans, Anglicans and Presbyterians",
+     "Why are there so many denominations? A tour of the Protestant family tree: what “liturgical” and “Reformed” mean, and where the Anglican and Episcopal churches came from."),
+    ("sgqRXqzzWAM", "Denominations, Part 2", "Baptists, Methodists and the Church of Christ",
+     "The family tree comes to America: baptism, church leadership, non-denominational churches, and why a claim to be the only true church is a red flag."),
+    ("Yb-aEVYRp9g", "Denominations, Part 3", "Pentecostals, the Prosperity Gospel and Liberation Theology",
+     "Speaking in tongues, the health and wealth gospel tested against Scripture, liberation theology, and what every Protestant agrees on."),
+]
+
+
+def protestant_page(eps):
+    root = "../"
+    by_id = {e["youtube"]: e for e in eps}
+    parts = [(by_id[i], label, head, blurb) for i, label, head, blurb in PROTESTANT_SERIES if i in by_id]
+    rows = "".join(
+        f"""<li class="part">
+  <a class="ep-thumb" href="{link(root, f'episodes/{e['slug']}/')}" tabindex="-1" aria-hidden="true"><img src="{thumb(e, 'maxresdefault')}" onerror="this.onerror=null;this.src='{thumb(e)}'" alt="" loading="lazy" width="1280" height="720"><span class="ep-play">{PLAY}</span></a>
+  <div>
+    <p class="part-label">{esc(label)}</p>
+    <h2><a href="{link(root, f'episodes/{e['slug']}/')}">{esc(head)}</a></h2>
+    <p>{esc(blurb)}</p>
+    <a class="text-link" href="{link(root, f'episodes/{e['slug']}/')}">Watch and read the notes</a>
+  </div>
+</li>"""
+        for e, label, head, blurb in parts
+    )
+    first = parts[0][0]
+    body = f"""
+<section class="page-head">
+  <div class="wrap narrow">
+    <p class="part-label">A four-episode series</p>
+    <h1>Why Am I a Protestant?</h1>
+    <p class="lede">What makes a Protestant, and why are there so many kinds? Begin with the five truths of the Reformation, then walk the family tree from Lutherans to Pentecostals.</p>
+    <div class="btn-row"><a class="btn btn-accent" href="{link(root, f'episodes/{first['slug']}/')}">{PLAY}Start with the first episode</a><a class="btn btn-ghost" href="{YOUTUBE_SUB}" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap mid"><ol class="parts">{rows}</ol></div>
+</section>
+{ask_band(root)}
+"""
+    ld = {
+        "@context": "https://schema.org", "@type": "CollectionPage", "name": "Why Am I a Protestant?",
+        "url": SITE_URL + "/protestant/",
+        "mainEntity": {"@type": "ItemList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "url": f"{SITE_URL}/episodes/{e['slug']}/", "name": e["title"]}
+            for i, (e, *_) in enumerate(parts, 1)]},
+    }
+    return page(root, "protestant/", "Why Am I a Protestant? A four-part series",
+                "What is a Protestant, and why so many denominations? Four episodes on the Reformation, the five solas and the major Protestant churches.",
+                body, og_image=thumb(first, "maxresdefault"), jsonld=ld)
+
+
 def episode_page(e, eps, series):
     root = "../../"
     url = f"{SITE_URL}/episodes/{e['slug']}/"
@@ -656,6 +712,9 @@ def episode_page(e, eps, series):
     who = e.get("guest") or e.get("cohost")
     people = f"{HOST} with {who}" if who else HOST
     share_text = f"{e['title']} · Yet I Will Rejoice"
+    series_note = ""
+    if e["youtube"] in {i for i, *_ in PROTESTANT_SERIES}:
+        series_note = f'<p class="ep-sec">Part of a series: <a class="text-link" href="{link(root, "protestant/")}">Why Am I a Protestant?</a></p>'
     from urllib.parse import quote
     pn = ""
     if newer or older:
@@ -687,6 +746,7 @@ def episode_page(e, eps, series):
       </details>
     </div>
     <div class="prose">{summary_html(e)}</div>
+    {series_note}
     {extra_sections(e, eps, root)}
     <div class="share" data-share data-url="{url}" data-title="{esc(share_text)}">
       <h2>Know someone asking this?</h2>
@@ -1128,11 +1188,12 @@ def main():
     shop = shop_items()
     if shop:
         write("shop/index.html", shop_page(shop))
+    write("protestant/index.html", protestant_page(eps))
     write("ask-away/index.html", ask_away_page(eps))
     write("links/index.html", links_page(eps))
     write("privacy/index.html", privacy_page())
     write("404.html", not_found())
-    urls = ["", "start/", "episodes/", "about/", "ask/", "ask-away/", "give/", "privacy/"] + (["shop/"] if shop else []) + [f"episodes/{e['slug']}/" for e in eps]
+    urls = ["", "start/", "episodes/", "about/", "ask/", "ask-away/", "protestant/", "give/", "privacy/"] + (["shop/"] if shop else []) + [f"episodes/{e['slug']}/" for e in eps]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{SITE_URL}/{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
