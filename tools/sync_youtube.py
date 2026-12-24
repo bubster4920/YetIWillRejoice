@@ -53,7 +53,7 @@ COHOST_PATTERNS = [
 ]
 
 
-NOT_NAMES = {"Jesus", "Christ", "God", "Lord", "Holy", "Spirit", "Bible", "Scripture", "Yet", "Will", "Rejoice", "Dare", "Ministries", "The"}
+NOT_NAMES = {"Jesus", "Christ", "God", "Lord", "Holy", "Spirit", "Bible", "Scripture", "Yet", "Will", "Rejoice", "Dare", "Ministries", "The", "Martin", "Luther"}
 
 
 def fetch(url, method="GET"):
@@ -122,7 +122,7 @@ def guess_cohost(description):
     for pattern in COHOST_PATTERNS:
         for m in re.finditer(pattern, description or ""):
             name = m.group(1).strip()
-            if name and not name.startswith("Brandon") and not NOT_NAMES & set(name.split()):
+            if name and not name.startswith("Brandon") and not re.search(r"['’]s\b", name) and not NOT_NAMES & set(name.split()):
                 return name
     return None
 
@@ -235,7 +235,7 @@ def main():
             if value and not ep.get(key):
                 ep[key] = value
                 changed = True
-        if not ep.get("cohost") and ep.get("series") != "guest":
+        if not ep.get("cohost") and not ep.get("guest") and ep.get("series") != "guest":
             c = guess_cohost(ep.get("description"))
             if c:
                 ep["cohost"] = c
@@ -250,7 +250,7 @@ def main():
             if info.get(key) and not ep.get(key):
                 ep[key] = info[key]
                 changed = True
-        if not ep.get("cohost") and ep.get("series") != "guest":
+        if not ep.get("cohost") and not ep.get("guest") and ep.get("series") != "guest":
             c = guess_cohost(ep.get("description"))
             if c:
                 ep["cohost"] = c
