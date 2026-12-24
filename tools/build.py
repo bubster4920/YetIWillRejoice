@@ -49,7 +49,10 @@ ANALYTICS = f"""<script async src="https://www.googletagmanager.com/gtag/js?id={
 window.dataLayer = window.dataLayer || [];
 function gtag(){{dataLayer.push(arguments);}}
 gtag('consent', 'default', {{ analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 }});
-try {{ if (localStorage.getItem('yiwr-consent') === 'granted') gtag('consent', 'update', {{ analytics_storage: 'granted' }}); }} catch (e) {{}}
+// 'all' = accepted analytics and ad measurement. 'granted' = an earlier Accept that covered analytics only.
+try {{ var c = localStorage.getItem('yiwr-consent');
+  if (c === 'all') gtag('consent', 'update', {{ analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted' }});
+  else if (c === 'granted') gtag('consent', 'update', {{ analytics_storage: 'granted' }}); }} catch (e) {{}}
 gtag('js', new Date());
 gtag('config', '{GA_ID}', {{ allow_google_signals: false, allow_ad_personalization_signals: false }});
 </script>"""
@@ -1022,8 +1025,8 @@ def privacy_page():
 </section>
 <section class="section">
   <div class="wrap narrow prose">
-    <h2>Analytics</h2>
-    <p>We use Google Analytics to understand, in aggregate, how people find and use this site, such as which episodes are viewed and roughly what region visitors come from. Analytics cookies are off until you click Accept on the cookie banner. You can change your choice any time with the Cookie settings link in the footer. If you accept, Google Analytics receives your IP address and basic device and browser information. We have turned off Google’s advertising features and data sharing. You can also opt out with Google’s browser add-on at tools.google.com/dlpage/gaoptout.</p>
+    <h2>Analytics and ad measurement</h2>
+    <p>We use Google Analytics to understand, in aggregate, how people find and use this site, such as which episodes are viewed and roughly what region visitors come from. These cookies are off until you click Accept on the cookie banner. You can change your choice any time with the Cookie settings link in the footer. If you accept, Google Analytics receives your IP address and basic device and browser information. We also advertise with Google. If you accept, Google stores information about an ad you clicked and shares it, with actions such as signing up for emails or playing an episode, with our Google Ads account so we can tell which ads are useful. We do not use it to show you personalized ads or to follow you around the web. You can also opt out with Google’s browser add-on at tools.google.com/dlpage/gaoptout.</p>
     <h2>Questions you send us</h2>
     <p>The “Ask a question” form is a Google Form. What you submit, including any name or email address you choose to include, is stored by Google and seen only by our team. We use it to read your question and, if you ask, to reply. We do not sell or rent your information.</p>
     <h2>Videos and giving</h2>
